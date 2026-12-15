@@ -397,7 +397,7 @@
 
   .player-welcome::after {
     top: 2%;
-    right: -14%;
+    right: 0;
     width: 150px;
     height: 150px;
   }
