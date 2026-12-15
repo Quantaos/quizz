@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390">
-  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#133c35"/><stop offset="1" stop-color="#26705a"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffd982" stop-opacity=".85"/><stop offset="1" stop-color="#ffd982" stop-opacity="0"/></radialGradient></defs>
-  <rect width="900" height="390" rx="28" fill="url(#bg)"/><circle cx="664" cy="170" r="155" fill="url(#glow)"/>
-  <path d="M0 315 Q180 280 350 330 T900 310 V390 H0Z" fill="#eaf4ea" opacity=".92"/><circle cx="120" cy="75" r="4" fill="#fff"/><circle cx="250" cy="132" r="3" fill="#fff"/><circle cx="765" cy="64" r="4" fill="#fff"/><circle cx="832" cy="208" r="3" fill="#fff"/>
-  <text x="66" y="107" fill="#e8c67d" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="4">ĐÊM HỘI DIỆU KỲ</text><text x="66" y="165" fill="#fffaf0" font-family="Arial,sans-serif" font-size="45" font-weight="700">Đêm Giáng sinh</text><text x="66" y="203" fill="#d3e8dc" font-family="Arial,sans-serif" font-size="22">Một đêm ấm áp, lung linh ánh đèn</text>
-  <path d="M670 100 L682 137 L721 138 L690 160 L702 198 L670 175 L638 198 L650 160 L619 138 L658 137Z" fill="#ffe29a"/><path d="M708 256q34-50 67 0v67h-67z" fill="#b63f3f"/><path d="M708 268h67v15h-67z" fill="#f3d9aa"/><path d="M720 243h42v18h-42z" fill="#f3d9aa"/><circle cx="727" cy="277" r="4" fill="#fff"/><circle cx="756" cy="277" r="4" fill="#fff"/>
-</svg>

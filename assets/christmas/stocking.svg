@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390">
-  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#5a332e"/><stop offset="1" stop-color="#a65042"/></linearGradient><radialGradient id="fire"><stop stop-color="#ffd470" stop-opacity=".75"/><stop offset="1" stop-color="#ff9f4b" stop-opacity="0"/></radialGradient></defs>
-  <rect width="900" height="390" rx="28" fill="url(#bg)"/><circle cx="727" cy="233" r="150" fill="url(#fire)"/>
-  <text x="62" y="105" fill="#ffdf96" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">CHỜ QUÀ BÊN LÒ SƯỞI</text><text x="62" y="165" fill="#fff9ef" font-family="Arial,sans-serif" font-size="45" font-weight="700">Chiếc tất kỳ diệu</text><text x="62" y="204" fill="#f0d8c8" font-family="Arial,sans-serif" font-size="22">Treo tất lên và chờ điều bất ngờ</text>
-  <path d="M646 177h153v164H646z" fill="#42342f"/><path d="M662 194h121v128H662z" fill="#f28542"/><path d="M677 226q43-59 83 0-23 54-42 60-20-6-41-60z" fill="#ffd06a"/><path d="M629 342h188v21H629z" fill="#c18a57"/><path d="M705 91h62v152q0 20 20 20 23 0 22-25v-14h44v18q0 67-65 67-63 0-63-64z" fill="#ba3743"/><path d="M705 91h62v23h-62z" fill="#f5e7d0"/><path d="M787 247h45v25q-23 19-45 0z" fill="#f5e7d0"/><path d="M705 91q31-35 62 0" fill="none" stroke="#f5e7d0" stroke-width="12" stroke-linecap="round"/>
-  <circle cx="737" cy="168" r="8" fill="#e7c768"/><circle cx="737" cy="193" r="8" fill="#e7c768"/>
-</svg>

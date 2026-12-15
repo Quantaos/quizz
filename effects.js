@@ -199,6 +199,100 @@
     }
   }
 
+  class MusicEngine {
+    constructor() {
+      this.ctx = null;
+      this.master = null;
+      this.timer = null;
+      this.index = 0;
+      this.playing = false;
+      this.melody = [
+        [523.25, 392.00], [659.25, 523.25], [783.99, 587.33], [659.25, 523.25],
+        [587.33, 440.00], [523.25, 392.00], [440.00, 349.23], [392.00, 329.63],
+        [523.25, 392.00], [587.33, 440.00], [659.25, 523.25], [783.99, 587.33],
+        [880.00, 659.25], [783.99, 587.33], [659.25, 523.25], [523.25, 392.00],
+      ];
+    }
+
+    mountToggle() {
+      const button = document.getElementById('musicToggle');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        this.toggle().catch((error) => {
+          button.title = 'Không thể bật nhạc trên trình duyệt này.';
+          button.setAttribute('aria-label', 'Không thể bật nhạc Giáng sinh');
+          console.error('Không thể khởi động nhạc Giáng sinh:', error);
+        });
+      });
+    }
+
+    async toggle() {
+      if (this.playing) {
+        this.stop();
+        return false;
+      }
+
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) throw new Error('Web Audio API không được hỗ trợ.');
+      if (!this.ctx) {
+        this.ctx = new AudioContext();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0;
+        this.master.connect(this.ctx.destination);
+      }
+      if (this.ctx.state === 'suspended') await this.ctx.resume();
+      this.master.gain.setTargetAtTime(0.25, this.ctx.currentTime, 0.08);
+      this.index = 0;
+      this.playing = true;
+      this.syncToggle();
+      this.playNext();
+      return true;
+    }
+
+    stop() {
+      this.playing = false;
+      window.clearTimeout(this.timer);
+      this.timer = null;
+      if (this.ctx && this.master) {
+        this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.04);
+      }
+      this.syncToggle();
+    }
+
+    playNext() {
+      if (!this.playing || !this.ctx) return;
+      const [lead, harmony] = this.melody[this.index];
+      this.playNote(lead, 0.36, 0.09);
+      this.playNote(harmony, 0.42, 0.035);
+      this.index = (this.index + 1) % this.melody.length;
+      this.timer = window.setTimeout(() => this.playNext(), 420);
+    }
+
+    playNote(frequency, duration, volume) {
+      const oscillator = this.ctx.createOscillator();
+      const envelope = this.ctx.createGain();
+      const start = this.ctx.currentTime;
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, start);
+      envelope.gain.setValueAtTime(0.0001, start);
+      envelope.gain.exponentialRampToValueAtTime(volume, start + 0.018);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      oscillator.connect(envelope);
+      envelope.connect(this.master);
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.03);
+    }
+
+    syncToggle() {
+      const button = document.getElementById('musicToggle');
+      if (!button) return;
+      button.classList.toggle('music-active', this.playing);
+      button.setAttribute('aria-pressed', String(this.playing));
+      button.setAttribute('aria-label', this.playing ? 'Tắt nhạc Giáng sinh' : 'Bật nhạc Giáng sinh');
+      button.title = this.playing ? 'Tắt nhạc Giáng sinh' : 'Bật nhạc Giáng sinh';
+    }
+  }
+
   /* =========================================================================
    * 2. SVG FILM GRAIN OVERLAY (Cinema Texture, Zero Banding)
    * ========================================================================= */
@@ -658,6 +752,7 @@
    * 6. INITIALIZATION & GLOBAL EXPORT
    * ========================================================================= */
   const sound = new SoundEngine();
+  const music = new MusicEngine();
   const bokeh = new BokehAtmosphere();
 
   function boot() {
@@ -665,6 +760,7 @@
     bokeh.init();
     initSpotlight();
     sound.mountToggle();
+    music.mountToggle();
     refreshIcons();
 
     if (window.gsap && window.Flip) {
@@ -680,6 +776,7 @@
 
   global.QuizEffects = {
     sound,
+    music,
     refreshIcons,
     transitionScreen,
     animateQuestionEnter,

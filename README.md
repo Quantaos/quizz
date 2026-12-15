@@ -1,6 +1,6 @@
 # QuizLab Live — Quiz thời gian thực cho câu lạc bộ
 
-QuizLab Live có chủ đề giao diện Giáng sinh, hiệu ứng tuyết rơi và bộ 10 câu hỏi Giáng sinh kèm tranh minh họa SVG được lưu local. `host.html` là trang host để tạo phòng, ẩn/hiện mã, quản lý câu hỏi và xem bảng xếp hạng; `index.html` là trang người chơi.
+QuizTáo là quiz thời gian thực với giao diện Giáng sinh, ảnh chụp mùa đông, hiệu ứng chuyển động và nhạc hộp nhạc được tổng hợp bằng Web Audio API. `host.html` là trang host để tạo phòng, quản lý câu hỏi và xem bảng xếp hạng; `index.html` là trang người chơi.
 
 ## Chạy trên máy của bạn
 
@@ -32,18 +32,17 @@ Phòng hiện được giữ trong bộ nhớ của tiến trình server. Ngư�
 
 ## Tùy chỉnh câu hỏi
 
-Sửa câu hỏi trong trang `/host.html` hoặc trực tiếp trong `question-bank.js`. Khi lưu qua trình quản lý, máy chủ ghi bộ câu hỏi mới vào `question-bank.json`, nên nội dung vẫn còn sau khi khởi động lại. Mỗi câu có nội dung `q`, bốn lựa chọn `a` và chỉ số đáp án đúng `correct` (bắt đầu từ 0). Câu hỏi có hình minh họa có thêm `image` và `imageAlt`; ảnh được gửi cùng câu hỏi nhưng đáp án vẫn chỉ được chấm ở phía server. Mỗi câu có 10 giây.
+Sửa câu hỏi trong trang `/host.html` hoặc trực tiếp trong `question-bank.json` (tệp `question-bank.js` xuất lại dữ liệu này). Mỗi câu có nội dung `q`, bốn lựa chọn `a`, chỉ số đáp án đúng `correct` (bắt đầu từ 0) và lời giải `explanation`. Câu hỏi có ảnh chụp có thêm `image` và `imageAlt`; ảnh chỉ được hiện khi có URL hợp lệ. Mỗi lượt có 15 giây; khi hết giờ, đáp án và lời giải hiện trong 2 giây rồi server tự đồng bộ chuyển câu hoặc kết thúc trò chơi. Người chơi bị ngắt kết nối có thể quay lại câu hiện hành.
 
-Ảnh Việt Nam được đóng gói local trong [assets/questions](./assets/questions), còn tranh Giáng sinh SVG trong [assets/christmas](./assets/christmas), nên khi chạy trên GitHub/Render không phụ thuộc máy chủ ảnh bên ngoài. Nguồn và giấy phép của từng ảnh được lưu trong [assets/questions-manifest.json](./assets/questions-manifest.json).
+Ảnh nền cực quang và tuần lộc được đóng gói local trong [images](./images). Một số ảnh minh họa câu hỏi dùng ảnh chụp từ Unsplash và cần kết nối Internet; ảnh lỗi sẽ tự ẩn. Nút “Nhạc lễ hội” chỉ phát sau khi người dùng bật, theo chính sách âm thanh của trình duyệt.
 
-## Bộ câu hỏi nguồn
+## Bộ câu hỏi
 
-Năm bộ câu hỏi nằm trong `question-bank.js`:
+Ngân hàng có 26 câu trong bốn chủ đề:
 
-1. **Giáng sinh diệu kỳ** — 10 câu, được chọn mặc định.
-2. **Kỹ năng nói trước đám đông** — 10 câu.
-3. **Quản lý thời gian** — 10 câu.
-4. **Tình huống** — 10 câu.
-5. **Việt Nam – Văn hóa và địa lý** — 30 câu, có ảnh minh họa theo chủ đề.
+1. **Bí ẩn Lịch sử & Văn hóa Thế giới** — 7 câu.
+2. **Khoa học Thiên văn & Mùa đông Bắc Cực** — 7 câu.
+3. **Điện ảnh & Âm nhạc Kinh điển** — 6 câu.
+4. **Tư duy Logic & Đố mẹo Đêm hội** — 6 câu.
 
 Bạn có thể chọn từng bộ hoặc gộp tất cả bộ câu hỏi khi tạo phòng.

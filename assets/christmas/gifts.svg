@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390">
-  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#7b2c3c"/><stop offset="1" stop-color="#bd5747"/></linearGradient></defs>
-  <rect width="900" height="390" rx="28" fill="url(#bg)"/><circle cx="731" cy="154" r="128" fill="#ffd77b" opacity=".13"/>
-  <text x="62" y="105" fill="#ffe09b" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">MÓN QUÀ BẤT NGỜ</text><text x="62" y="165" fill="#fff9ee" font-family="Arial,sans-serif" font-size="47" font-weight="700">Quà dưới cây thông</text><text x="62" y="204" fill="#f8ddd4" font-family="Arial,sans-serif" font-size="22">Niềm vui gói trong những chiếc nơ</text>
-  <path d="M736 83 788 154h-104zm-3 72-68 94h136z" fill="#25815a"/><rect x="721" y="247" width="25" height="32" fill="#80533b"/><circle cx="709" cy="188" r="8" fill="#f6d46e"/><circle cx="762" cy="208" r="8" fill="#e85258"/>
-  <rect x="573" y="269" width="112" height="78" rx="9" fill="#e5444c"/><rect x="617" y="269" width="22" height="78" fill="#ffdc80"/><rect x="562" y="254" width="134" height="23" rx="8" fill="#f4c84f"/><path d="M628 254q-52-54-54-8 12 20 54 8zm0 0q52-54 54-8-12 20-54 8z" fill="none" stroke="#ffe69c" stroke-width="11"/><rect x="690" y="293" width="94" height="54" rx="8" fill="#4174a1"/><rect x="725" y="293" width="20" height="54" fill="#f8d67a"/><rect x="681" y="281" width="112" height="19" rx="7" fill="#f0c158"/>
-  <path d="M0 346q180-29 355 3t545-5v46H0z" fill="#f5eee0"/>
-</svg>

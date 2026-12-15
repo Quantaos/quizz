@@ -1,9 +1,11 @@
 .live-page {
-  background:
-    radial-gradient(ellipse at 12% -12%, rgba(35, 115, 82, 0.31), transparent 43%),
-    radial-gradient(ellipse at 92% 18%, rgba(157, 69, 58, 0.14), transparent 30%),
-    radial-gradient(ellipse at 50% 110%, rgba(230, 194, 122, 0.08), transparent 38%),
-    var(--night);
+  background-color: var(--night);
+  background-image:
+    linear-gradient(90deg, rgba(7, 13, 11, 0.97) 0%, rgba(7, 13, 11, 0.88) 42%, rgba(7, 13, 11, 0.76) 100%),
+    url('/images/hero-aurora-tree.png');
+  background-size: cover;
+  background-position: right center;
+  background-attachment: fixed;
 }
 
 .live-header::after {
@@ -11,9 +13,73 @@
   background: linear-gradient(90deg, #1d6146, var(--champagne), #a64345, var(--champagne), #1d6146);
 }
 
+.live-header {
+  position: sticky;
+  top: 10px;
+  width: min(1250px, calc(100% - 32px));
+  height: 66px;
+  margin: 10px auto 0;
+  border: 1px solid rgba(230, 194, 122, 0.24);
+  border-radius: 18px;
+  background: rgba(7, 13, 11, 0.76);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(20px);
+}
+
 .live-brand .brand-mark {
   border-color: rgba(230, 194, 122, 0.56);
   background: linear-gradient(145deg, rgba(183, 63, 66, 0.46), rgba(23, 76, 61, 0.7));
+  box-shadow: 0 0 24px rgba(230, 194, 122, 0.2);
+}
+
+.music-toggle {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(230, 194, 122, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--champagne-soft);
+  cursor: pointer;
+  font: 600 15px var(--font);
+  padding: 7px 12px;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.music-toggle:hover,
+.music-toggle.music-active {
+  border-color: var(--champagne);
+  background: rgba(230, 194, 122, 0.14);
+  box-shadow: 0 0 18px rgba(230, 194, 122, 0.12);
+}
+
+.music-equalizer {
+  display: flex;
+  height: 17px;
+  align-items: center;
+  gap: 2px;
+}
+
+.music-equalizer i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.music-active .music-equalizer i {
+  animation: music-wave 0.62s ease-in-out infinite alternate;
+}
+
+.music-active .music-equalizer i:nth-child(2) { animation-delay: 0.18s; }
+.music-active .music-equalizer i:nth-child(3) { animation-delay: 0.34s; }
+.music-active .music-equalizer i:nth-child(4) { animation-delay: 0.1s; }
+
+@keyframes music-wave {
+  to { height: 16px; }
 }
 
 .player-emblem,
@@ -262,6 +328,62 @@
 }
 
 @media (max-width: 767px) {
+  .live-header {
+    top: 6px;
+    width: calc(100% - 20px);
+    height: 58px;
+    margin-top: 6px;
+    padding: 0 12px;
+    border-radius: 15px;
+  }
+
+  .music-toggle {
+    min-width: 40px;
+    min-height: 40px;
+    gap: 0;
+    padding: 8px 10px;
+  }
+
+  .music-label {
+    display: none;
+  }
+
+  .host-page .live-header {
+    gap: 8px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .host-page .live-brand {
+    gap: 5px;
+    font-size: 16px;
+  }
+
+  .host-page .live-brand > i:not([data-lucide]) {
+    display: none;
+  }
+
+  .host-page .header-right {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  .host-page .host-link {
+    display: grid;
+    width: 36px;
+    min-width: 36px;
+    min-height: 40px;
+    place-items: center;
+    overflow: hidden;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .host-page .host-link::after {
+    content: '↗';
+    font-size: 16px;
+  }
+
   .player-home {
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
@@ -299,5 +421,112 @@
 
   .player-join-card {
     padding: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .host-page .host-link {
+    display: none;
+  }
+
+  .player-page .live-header {
+    gap: 8px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .player-page .live-brand {
+    min-width: 0;
+    gap: 5px;
+    font-size: 16px;
+  }
+
+  .player-page .live-brand > i:not([data-lucide]) {
+    display: none;
+  }
+
+  .player-page .header-right {
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+}
+
+.player-page.room-playing .player-main {
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+
+.player-page #roomScreen.is-playing .room-topline {
+  margin-bottom: 8px;
+}
+
+.player-page #roomScreen.is-playing .room-heading {
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.player-page #roomScreen.is-playing #roomRole,
+.player-page #roomScreen.is-playing .hero-sub {
+  display: none;
+}
+
+.player-page #roomScreen.is-playing .room-heading h1 {
+  font-size: clamp(20px, 2vw, 25px);
+}
+
+.player-page #roomScreen.is-playing .room-columns {
+  align-items: start;
+  gap: 14px;
+}
+
+.player-page #roomScreen.is-playing .game-panel {
+  min-height: 0;
+  padding: clamp(14px, 2vw, 22px);
+}
+
+.player-page #roomScreen.is-playing .question-progress {
+  margin: 10px 0 13px;
+}
+
+.player-page #roomScreen.is-playing .live-question {
+  margin: 7px auto 12px;
+  font-size: clamp(21px, 2.2vw, 28px);
+  line-height: 1.22;
+}
+
+.player-page #roomScreen.is-playing .question-image {
+  margin: 9px auto 12px;
+}
+
+.player-page #roomScreen.is-playing .live-answers {
+  gap: 9px;
+}
+
+.player-page #roomScreen.is-playing .live-answer {
+  min-height: 50px;
+  padding: 9px 11px;
+}
+
+.player-page #roomScreen.is-playing .question-bottom {
+  margin-top: 10px;
+}
+
+@media (max-width: 767px) {
+  .player-page #roomScreen.is-playing .room-columns {
+    gap: 12px;
+  }
+
+  .player-page #roomScreen.is-playing .players-panel {
+    max-height: 34vh;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-active .music-equalizer i {
+    animation: none;
   }
 }

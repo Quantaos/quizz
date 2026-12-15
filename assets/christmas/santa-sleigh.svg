@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390">
-  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#163c58"/><stop offset="1" stop-color="#356b84"/></linearGradient></defs>
-  <rect width="900" height="390" rx="28" fill="url(#bg)"/><circle cx="710" cy="105" r="53" fill="#fff0c8"/><path d="M0 318Q180 280 355 322T900 304V390H0Z" fill="#f4f4ed"/>
-  <g fill="#fff"><circle cx="90" cy="62" r="4"/><circle cx="282" cy="105" r="3"/><circle cx="527" cy="54" r="4"/><circle cx="824" cy="194" r="3"/><circle cx="430" cy="156" r="3"/></g>
-  <text x="60" y="104" fill="#ffdc8c" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">CHUYẾN BAY ĐÊM HỘI</text><text x="60" y="164" fill="#fff" font-family="Arial,sans-serif" font-size="45" font-weight="700">Xe trượt tuyết</text><text x="60" y="202" fill="#d7e8ee" font-family="Arial,sans-serif" font-size="22">Tuần lộc đưa quà đi khắp nơi</text>
-  <path d="M538 250h235l-34 46H560q-20-17-22-46Z" fill="#b5363c"/><path d="M551 244q45-30 90 0l-7 15h-80z" fill="#7a302d"/><circle cx="599" cy="241" r="25" fill="#f0c39a"/><path d="M574 236q12-43 50-26l9 23z" fill="#c6383d"/><circle cx="591" cy="241" r="3" fill="#302b28"/><path d="M607 251q-12 17-28 0" fill="#fff"/>
-  <path d="M766 241q47-44 66 8l-10 48h-49z" fill="#ad7c55"/><path d="M787 221q-18-22-9-34m30 30q20-22 12-40" fill="none" stroke="#ad7c55" stroke-width="9" stroke-linecap="round"/><circle cx="812" cy="252" r="5" fill="#d84148"/>
-  <path d="M561 300q100 28 212-2" fill="none" stroke="#e8d18c" stroke-width="8" stroke-linecap="round"/>
-</svg>

@@ -787,16 +787,42 @@ button.live-answer:hover:not(:disabled) {
 
 .question-image {
   display: block;
-  width: min(100%, 720px);
+  width: 100%;
   height: auto;
-  max-height: 320px;
+  max-height: clamp(145px, 23vh, 200px);
   aspect-ratio: 16 / 9;
   margin: 16px auto 20px;
   border: 1px solid rgba(230, 194, 122, 0.3);
-  border-radius: 16px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.06);
   object-fit: cover;
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.25);
+}
+
+.reveal-countdown {
+  display: grid;
+  flex: 1 1 100%;
+  gap: 7px;
+  min-width: 100%;
+  color: var(--champagne-soft);
+  font: 600 15px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal-countdown-track {
+  overflow: hidden;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.reveal-countdown-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--champagne), #75d6a0);
+  transition: width 0.08s linear;
 }
 
 .finish-card {
@@ -1131,7 +1157,7 @@ button.live-answer:hover:not(:disabled) {
 
   .question-image {
     height: auto;
-    max-height: 320px;
+    max-height: clamp(145px, 23vh, 200px);
   }
 
   .room-footer {
