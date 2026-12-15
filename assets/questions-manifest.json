@@ -268,5 +268,85 @@
     "title": "File:Vietnam Veterans Memorial, the day after Fathers Day.jpg",
     "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:MapleMadame&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:MapleMadame (page does not exist)\">MapleMadame</a>",
     "license": "CC BY-SA 4.0"
+  },
+  {
+    "collection": "christmas",
+    "question": 1,
+    "file": "/assets/christmas/christmas-eve.svg",
+    "title": "Đêm hội Giáng sinh",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
+  },
+  {
+    "collection": "christmas",
+    "question": 2,
+    "file": "/assets/christmas/santa-sleigh.svg",
+    "title": "Xe trượt tuyết của ông già Noel",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
+  },
+  {
+    "collection": "christmas",
+    "question": 3,
+    "file": "/assets/christmas/rudolph.svg",
+    "title": "Tuần lộc Rudolph",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
+  },
+  {
+    "collection": "christmas",
+    "question": 4,
+    "file": "/assets/christmas/tree-topper.svg",
+    "title": "Ngôi sao trên cây thông",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
+  },
+  {
+    "collection": "christmas",
+    "question": 5,
+    "file": "/assets/christmas/gifts.svg",
+    "title": "Quà Giáng sinh",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
+  },
+  {
+    "collection": "christmas",
+    "question": 6,
+    "file": "/assets/christmas/carols.svg",
+    "title": "Cùng hát mừng Giáng sinh",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
+  },
+  {
+    "collection": "christmas",
+    "question": 7,
+    "file": "/assets/christmas/snowman.svg",
+    "title": "Người tuyết mùa đông",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
+  },
+  {
+    "collection": "christmas",
+    "question": 8,
+    "file": "/assets/christmas/stocking.svg",
+    "title": "Chiếc tất Giáng sinh",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
+  },
+  {
+    "collection": "christmas",
+    "question": 9,
+    "file": "/assets/christmas/advent-calendar.svg",
+    "title": "Lịch Mùa Vọng",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
+  },
+  {
+    "collection": "christmas",
+    "question": 10,
+    "file": "/assets/christmas/gingerbread.svg",
+    "title": "Nhà bánh gừng",
+    "artist": "QuizTáo",
+    "license": "Original project artwork"
   }
 ]

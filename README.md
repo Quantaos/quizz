@@ -1,6 +1,6 @@
 # QuizLab Live — Quiz thời gian thực cho câu lạc bộ
 
-QuizLab Live có bốn bộ câu hỏi, trong đó có bộ 30 câu về văn hóa và địa lý Việt Nam. `host.html` là trang host để tạo phòng, ẩn/hiện mã, quản lý câu hỏi và xem bảng xếp hạng; `index.html` là trang người chơi.
+QuizLab Live có chủ đề giao diện Giáng sinh, hiệu ứng tuyết rơi và bộ 10 câu hỏi Giáng sinh kèm tranh minh họa SVG được lưu local. `host.html` là trang host để tạo phòng, ẩn/hiện mã, quản lý câu hỏi và xem bảng xếp hạng; `index.html` là trang người chơi.
 
 ## Chạy trên máy của bạn
 
@@ -28,21 +28,22 @@ Repo GitHub hiện tại là [`Quantaos/quizz`](https://github.com/Quantaos/quiz
 
 Socket.IO/WebSocket được phục vụ cùng một Web Service; không dùng Static Site. Mỗi lần push mới lên `main`, Render sẽ tự triển khai lại.
 
-Phòng hiện được giữ trong bộ nhớ của tiến trình server. Người chơi cần dùng cùng một URL server; restart/triển khai lại server sẽ đóng các phòng đang chơi. Chưa lưu điểm dài hạn sau khi phòng kết thúc.
+Phòng hiện được giữ trong bộ nhớ của tiến trình server. Người chơi cần dùng cùng một URL server; restart/triển khai lại server sẽ đóng các phòng đang chơi. Khi người chơi mất kết nối trong lúc quiz diễn ra, có thể mở lại link hoặc nhập cùng mã phòng trên cùng trình duyệt/thiết bị để tiếp tục câu đang chạy; câu đã qua không phát lại và điểm đã đạt được được giữ nguyên. Mã khôi phục được lưu trong local storage của trình duyệt. Chưa lưu điểm dài hạn sau khi phòng kết thúc.
 
 ## Tùy chỉnh câu hỏi
 
 Sửa câu hỏi trong trang `/host.html` hoặc trực tiếp trong `question-bank.js`. Khi lưu qua trình quản lý, máy chủ ghi bộ câu hỏi mới vào `question-bank.json`, nên nội dung vẫn còn sau khi khởi động lại. Mỗi câu có nội dung `q`, bốn lựa chọn `a` và chỉ số đáp án đúng `correct` (bắt đầu từ 0). Câu hỏi có hình minh họa có thêm `image` và `imageAlt`; ảnh được gửi cùng câu hỏi nhưng đáp án vẫn chỉ được chấm ở phía server. Mỗi câu có 10 giây.
 
-Ảnh câu hỏi được đóng gói local trong [assets/questions](./assets/questions), nên khi chạy trên GitHub/Render không phụ thuộc máy chủ ảnh bên ngoài. Nguồn và giấy phép của từng ảnh được lưu trong [assets/questions-manifest.json](./assets/questions-manifest.json); các ảnh được lấy từ Wikimedia Commons.
+Ảnh Việt Nam được đóng gói local trong [assets/questions](./assets/questions), còn tranh Giáng sinh SVG trong [assets/christmas](./assets/christmas), nên khi chạy trên GitHub/Render không phụ thuộc máy chủ ảnh bên ngoài. Nguồn và giấy phép của từng ảnh được lưu trong [assets/questions-manifest.json](./assets/questions-manifest.json).
 
 ## Bộ câu hỏi nguồn
 
-Bốn bộ câu hỏi nằm trong `question-bank.js`:
+Năm bộ câu hỏi nằm trong `question-bank.js`:
 
-1. **Kỹ năng nói trước đám đông** — 10 câu.
-2. **Quản lý thời gian** — 10 câu.
-3. **Tình huống** — 10 câu.
-4. **Việt Nam – Văn hóa và địa lý** — 30 câu, có ảnh minh họa theo chủ đề.
+1. **Giáng sinh diệu kỳ** — 10 câu, được chọn mặc định.
+2. **Kỹ năng nói trước đám đông** — 10 câu.
+3. **Quản lý thời gian** — 10 câu.
+4. **Tình huống** — 10 câu.
+5. **Việt Nam – Văn hóa và địa lý** — 30 câu, có ảnh minh họa theo chủ đề.
 
-Bạn có thể chọn từng bộ hoặc gộp cả 30 câu khi tạo phòng.
+Bạn có thể chọn từng bộ hoặc gộp tất cả bộ câu hỏi khi tạo phòng.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#244361"/><stop offset="1" stop-color="#726087"/></linearGradient></defs>
+  <rect width="900" height="390" rx="28" fill="url(#bg)"/><g fill="#fff4cc"><path d="M694 62l7 18 19 1-15 11 6 19-17-12-16 12 6-19-15-11 19-1z"/><circle cx="796" cy="116" r="4"/><circle cx="577" cy="72" r="3"/></g>
+  <text x="62" y="105" fill="#ffdf91" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">HÒA CA MÙA LỄ</text><text x="62" y="165" fill="#fffaf4" font-family="Arial,sans-serif" font-size="47" font-weight="700">Cùng nhau ca hát</text><text x="62" y="204" fill="#e0d9eb" font-family="Arial,sans-serif" font-size="22">Giai điệu làm ấm cả mùa đông</text>
+  <circle cx="659" cy="239" r="47" fill="#e8ad7b"/><path d="M612 228q3-66 53-61 49 0 54 58-48-27-107 3z" fill="#302a42"/><path d="M619 252q40 60 81 0v62h-81z" fill="#4a9a70"/><path d="M635 243q23 20 47 0" fill="none" stroke="#733f3e" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="785" cy="250" r="42" fill="#b87953"/><path d="M743 241q4-54 46-51 41 0 44 49-46-19-90 2z" fill="#47354a"/><path d="M749 265q35 48 72 0v48h-72z" fill="#b9474e"/><path d="M765 254q20 16 39 0" fill="none" stroke="#713b3a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M561 187q-14-23 5-32 19-8 27 9v43h-32zM562 210h31v7h-31z" fill="#f2cf72"/><path d="M565 168q12-12 24 0" fill="none" stroke="#fff1ba" stroke-width="4"/>
+</svg>

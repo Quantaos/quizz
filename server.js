@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { randomUUID } = require('crypto');
 const { Server } = require('socket.io');
 const defaultBank = require('./question-bank');
 const bankPath = path.join(__dirname, 'question-bank.json');
@@ -18,6 +19,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(404); return res.end('Not found');
   }
   const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png' };
+  types['.svg'] = 'image/svg+xml';
   res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
   fs.createReadStream(file).pipe(res);
 });
@@ -28,11 +30,11 @@ const cleanName = value => String(value || '').trim().replace(/[<>]/g, '').slice
 const publicQuestion = (room, socketId) => {
   const q = room.questions[room.index];
   if (!q) return null;
-  return { title: room.title, icon: room.icon, index: room.index, total: room.questions.length, text: q.q, answers: q.a, image: q.image || '', imageAlt: q.imageAlt || q.q, timeLimit: 10, endsAt: room.endsAt, answered: room.answered.has(socketId) };
+  return { title: room.title, icon: room.icon, index: room.index, total: room.questions.length, text: q.q, answers: q.a, image: q.image || '', imageAlt: q.imageAlt || q.q, timeLimit: 10, endsAt: room.endsAt, answered: room.answered.has(socketId), submittedChoice: room.submissions.get(socketId)?.choice };
 };
 function rankings(room) {
   return [...room.players.values()].sort((a,b) => b.score-a.score || b.correct-a.correct || a.joinOrder-b.joinOrder)
-    .map((p,i) => ({ id:p.id, name:p.name, score:p.score, correct:p.correct, answered:room.answered.has(p.id), rank:i+1 }));
+    .map((p,i) => ({ id:p.id, name:p.name, score:p.score, correct:p.correct, answered:room.answered.has(p.id), online:p.online, rank:i+1 }));
 }
 function broadcastRoom(room) {
   const players = rankings(room);
@@ -86,7 +88,7 @@ io.on('connection', socket => {
         if (!/^[a-z0-9_-]{1,30}$/.test(id) || !set || typeof set.title !== 'string' || !Array.isArray(set.questions) || set.questions.length < 1 || set.questions.length > 100) throw new Error('Mỗi bộ câu hỏi cần có ít nhất một câu.');
         const questions = set.questions.map(q => {
           if (!q || typeof q.q !== 'string' || !q.q.trim() || q.q.length > 500 || !Array.isArray(q.a) || q.a.length !== 4 || q.a.some(a => typeof a !== 'string' || !a.trim() || a.length > 300) || !Number.isInteger(q.correct) || q.correct < 0 || q.correct > 3) throw new Error('Mỗi câu cần nội dung, đủ 4 đáp án và đáp án đúng.');
-          return { q:q.q.trim(), a:q.a.map(a=>a.trim()), correct:q.correct, image:typeof q.image === 'string' ? q.image.trim().slice(0,500) : '', imageAlt:typeof q.imageAlt === 'string' ? q.imageAlt.trim().slice(0,200) : '' };
+          return { q:q.q.trim(), a:q.a.map(a=>a.trim()), correct:q.correct, image:typeof q.image === 'string' ? q.image.trim().slice(0,500) : '', imageAlt:typeof q.imageAlt === 'string' ? q.imageAlt.trim().slice(0,200) : '', note:typeof q.note === 'string' ? q.note.trim().slice(0,500) : '' };
         });
         updated[id] = { title:set.title.trim().slice(0,80), icon:String(set.icon||'✦').slice(0,8), questions };
       }
@@ -112,15 +114,60 @@ io.on('connection', socket => {
     ack({ ok:true, code, title:room.title, players:[] });
     broadcastRoom(room);
   });
-  socket.on('room:join', ({ code, name } = {}, ack = () => {}) => {
+  socket.on('room:join', ({ code, name, resumeToken } = {}, ack = () => {}) => {
     code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6); name=cleanName(name);
     const room=rooms.get(code);
     if (!name) return ack({error:'Nhập tên hiển thị trước khi vào phòng.'});
     if (!room) return ack({error:'Không tìm thấy phòng. Kiểm tra lại mã hoặc link mời nhé.'});
-    if (room.state !== 'waiting') return ack({error:'Quiz đã bắt đầu rồi. Hãy xin host mở phòng mới.'});
-    const player={id:socket.id,name,score:0,correct:0,joinOrder:room.joinOrder++};
+    const token = typeof resumeToken === 'string' ? resumeToken.slice(0,100) : '';
+    const previous = token && [...room.players.entries()].find(([, player]) => player.resumeToken === token);
+    if (room.state !== 'waiting' && !previous) return ack({error:'Quiz đã bắt đầu. Chỉ người chơi đã vào phòng trước đó mới có thể tham gia lại.'});
+    let player;
+    if (previous) {
+      const [oldId, existing] = previous;
+      if (oldId !== socket.id) {
+        room.players.delete(oldId);
+        if (room.answered.delete(oldId)) room.answered.add(socket.id);
+        if (room.submissions.has(oldId)) {
+          room.submissions.set(socket.id, room.submissions.get(oldId));
+          room.submissions.delete(oldId);
+        }
+        const oldSocket = io.sockets.sockets.get(oldId);
+        if (oldSocket) { oldSocket.leave(code); oldSocket.data.roomCode = null; }
+      }
+      player = existing;
+      player.id = socket.id;
+      player.name = name;
+      player.online = true;
+    } else {
+      player = { id:socket.id, name, score:0, correct:0, joinOrder:room.joinOrder++, resumeToken:randomUUID(), online:true };
+    }
     room.players.set(socket.id,player); socket.join(code); socket.data.roomCode=code; socket.data.role='player';
-    ack({ok:true,code,title:room.title,role:'player'}); broadcastRoom(room);
+    ack({ok:true,code,title:room.title,role:'player',playerToken:player.resumeToken,resumed:!!previous});
+    broadcastRoom(room);
+    if (room.state === 'playing') {
+      socket.emit('question:show', publicQuestion(room, socket.id));
+      if (room.revealed) {
+        const submission = room.submissions.get(socket.id);
+        if (submission) {
+          const q = room.questions[room.index], correct = submission.choice === q.correct;
+          const points = correct ? 100 + Math.max(0, Math.floor((10000 - submission.elapsed) / 1000) * 2) : 0;
+          socket.emit('answer:result', { correct, choice:submission.choice, points });
+        }
+        socket.emit('question:reveal', { index:room.index, correctIndex:room.questions[room.index].correct, explanation:room.questions[room.index].note || '' });
+      }
+    } else if (room.state === 'finished') {
+      socket.emit('game:finished', { rankings:rankings(room), title:room.title });
+    }
+  });
+  socket.on('room:leave', () => {
+    const code=socket.data.roomCode, room=rooms.get(code), player=room?.players.get(socket.id);
+    if (!room || !player) return;
+    socket.leave(code);
+    socket.data.roomCode=null;
+    if (room.state === 'waiting') room.players.delete(socket.id);
+    else player.online=false;
+    broadcastRoom(room);
   });
   socket.on('game:start', () => {
     const room=rooms.get(socket.data.roomCode);
@@ -133,6 +180,7 @@ io.on('connection', socket => {
     const q = room.questions[room.index];
     if (!Number.isInteger(choice) || choice<0 || choice>=q.a.length) return ack({error:'Đáp án không hợp lệ.'});
     if (room.revealed || Date.now() >= room.endsAt) return ack({error:'Đã hết thời gian trả lời câu này.'});
+    if (room.answered.has(socket.id)) return ack({error:'Bạn đã gửi đáp án cho câu này rồi.'});
     room.answered.add(socket.id);
     room.submissions.set(socket.id, { choice, elapsed:Date.now()-room.questionStartedAt });
     ack({ok:true});
@@ -147,6 +195,12 @@ io.on('connection', socket => {
   socket.on('disconnect', () => {
     const code=socket.data.roomCode, room=rooms.get(code); if(!room) return;
     if(room.hostId===socket.id){stopTimer(room);io.to(code).emit('room:closed');rooms.delete(code);return;}
+    const player=room.players.get(socket.id);
+    if (room.state === 'playing' || room.state === 'finished') {
+      if (player) player.online=false;
+      broadcastRoom(room);
+      return;
+    }
     room.players.delete(socket.id);room.answered.delete(socket.id);broadcastRoom(room);
   });
 });

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#542b45"/><stop offset="1" stop-color="#9d3e46"/></linearGradient><radialGradient id="red"><stop stop-color="#ff8980"/><stop offset="1" stop-color="#df293d"/></radialGradient></defs>
+  <rect width="900" height="390" rx="28" fill="url(#bg)"/><circle cx="703" cy="182" r="145" fill="#f5cb6b" opacity=".13"/>
+  <g fill="#ffefc3"><path d="M772 57l7 18 19 1-15 11 6 19-17-12-16 12 6-19-15-11 19-1z"/><circle cx="550" cy="65" r="4"/><circle cx="830" cy="300" r="4"/><circle cx="467" cy="276" r="3"/></g>
+  <text x="62" y="105" fill="#ffd788" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">TUẦN LỘC TỎA SÁNG</text><text x="62" y="165" fill="#fff8ee" font-family="Arial,sans-serif" font-size="48" font-weight="700">Rudolph</text><text x="62" y="205" fill="#f3d9d4" font-family="Arial,sans-serif" font-size="22">Chiếc mũi đỏ dẫn đường trong đêm</text>
+  <path d="M660 136q-34-40-54-17 5 35 44 43m112-26q35-40 54-17-6 35-45 43" fill="#b77c52" stroke="#f0bb78" stroke-width="9"/><path d="M637 194q5-85 95-76 69 8 68 90-1 67-83 82-82-15-80-96Z" fill="#b77c52"/><ellipse cx="695" cy="177" rx="9" ry="13" fill="#2c2530"/><ellipse cx="751" cy="177" rx="9" ry="13" fill="#2c2530"/><ellipse cx="722" cy="218" rx="25" ry="23" fill="url(#red)"/><path d="M695 238q28 25 55 0" fill="none" stroke="#653c35" stroke-width="6" stroke-linecap="round"/><path d="M678 151q16-10 31 0m24 0q16-10 31 0" fill="none" stroke="#704632" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="722" cy="218" r="43" fill="none" stroke="#ff9b80" stroke-opacity=".35" stroke-width="9"/>
+</svg>
