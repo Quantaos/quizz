@@ -96,6 +96,7 @@
 .player-home {
   display: grid;
   min-height: calc(100vh - 160px);
+  min-height: calc(100dvh - 160px);
   grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr);
   align-items: center;
   gap: clamp(24px, 6vw, 82px);
@@ -333,7 +334,7 @@
     width: calc(100% - 20px);
     height: 58px;
     margin-top: 6px;
-    padding: 0 12px;
+    padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
     border-radius: 15px;
   }
 
@@ -366,6 +367,26 @@
   .host-page .header-right {
     flex: 0 0 auto;
     gap: 6px;
+  }
+
+  .player-page .live-brand {
+    min-width: 0;
+    gap: 5px;
+    font-size: 16px;
+  }
+
+  .player-page .live-brand > i:not([data-lucide]) {
+    display: none;
+  }
+
+  .player-page .header-right {
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+
+  .player-page .header-avatar {
+    width: 32px;
+    height: 32px;
   }
 
   .host-page .host-link {
@@ -422,6 +443,50 @@
   .player-join-card {
     padding: 22px;
   }
+
+  .player-page.room-playing .player-main {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .player-page #roomScreen.is-playing .players-panel {
+    display: none;
+  }
+
+  .player-page #roomScreen.is-playing .room-columns {
+    display: block;
+  }
+
+  .player-page #roomScreen.is-playing .game-panel {
+    padding: 12px;
+  }
+
+  .player-page #roomScreen.is-playing .live-question {
+    margin: 6px auto 8px;
+    font-size: clamp(18px, 5vw, 22px);
+    line-height: 1.18;
+  }
+
+  .player-page #roomScreen.is-playing .question-image {
+    height: 20vh;
+    max-height: 20vh;
+    margin: 8px auto 10px;
+  }
+
+  .player-page #roomScreen.is-playing .live-answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .player-page #roomScreen.is-playing .live-answer {
+    min-height: 48px;
+    padding: 7px;
+    font-size: 13px;
+  }
+
+  .player-page #roomScreen.is-playing .question-bottom {
+    align-items: flex-start;
+    margin-top: 8px;
+  }
 }
 
 @media (max-width: 360px) {
@@ -435,20 +500,6 @@
     padding-left: 10px;
   }
 
-  .player-page .live-brand {
-    min-width: 0;
-    gap: 5px;
-    font-size: 16px;
-  }
-
-  .player-page .live-brand > i:not([data-lucide]) {
-    display: none;
-  }
-
-  .player-page .header-right {
-    flex: 0 0 auto;
-    gap: 5px;
-  }
 }
 
 .player-page.room-playing .player-main {

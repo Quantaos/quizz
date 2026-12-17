@@ -570,6 +570,7 @@
 .host-login-main {
   display: grid;
   min-height: calc(100vh - 76px);
+  min-height: calc(100dvh - 76px);
   place-items: center;
   padding: 24px;
 }

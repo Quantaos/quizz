@@ -1,195 +1,162 @@
 {
-  "history": {
-    "title": "Bí ẩn Lịch sử & Văn hóa Thế giới",
-    "icon": "landmark",
+  "christmas": {
+    "title": "Giáng sinh Nhân Ái",
+    "icon": "sparkles",
     "questions": [
       {
-        "q": "Đại Kim tự tháp Giza ban đầu được xây dựng chủ yếu làm gì?",
-        "a": ["Lăng mộ của Pharaoh Khufu", "Đài quan sát của các tư tế", "Kho lương thực hoàng gia", "Cột mốc đo lũ sông Nile"],
-        "correct": 0,
-        "image": "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1200&q=80",
-        "imageAlt": "Kim tự tháp Giza dưới ánh nắng",
-        "explanation": "Kim tự tháp lớn nhất ở Giza được xây làm lăng mộ cho Pharaoh Khufu."
+        "type": "mcq",
+        "q": "Lễ Giáng sinh chính thức được tổ chức vào ngày nào hằng năm?",
+        "a": ["24 tháng 12", "25 tháng 12", "26 tháng 12", "31 tháng 12"],
+        "correct": 1,
+        "image": "https://images.pexels.com/photos/1708601/pexels-photo-1708601.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Cây thông Noel được trang trí rực rỡ",
+        "explanation": "Ngày 25/12 là lễ chính thức, tối 24/12 là đêm Vọng Giáng sinh."
       },
       {
-        "q": "Đấu trường Colosseum ở La Mã được khánh thành dưới triều hoàng đế nào?",
-        "a": ["Julius Caesar", "Nero", "Titus", "Hadrian"],
+        "type": "mcq",
+        "q": "Nhà thờ Chính tòa Thánh Giuse — điểm hẹn đón Giáng sinh biểu tượng tại trung tâm thủ đô — thường được người dân Hà Nội gọi quen thuộc là gì?",
+        "a": ["Nhà thờ Lớn Hà Nội", "Nhà thờ Cửa Bắc", "Nhà thờ Thái Hà", "Nhà thờ Hàm Long"],
+        "correct": 0,
+        "image": "https://images.pexels.com/photos/1028707/pexels-photo-1028707.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Mặt tiền một nhà thờ cổ",
+        "explanation": "Nhà thờ nằm tại phố Nhà Chung được gọi quen thuộc là Nhà thờ Lớn Hà Nội."
+      },
+      {
+        "type": "mcq",
+        "q": "Đêm Giáng sinh, có 4 chú yêu tinh cùng gói 4 hộp quà mất 4 phút. Hỏi 8 chú yêu tinh cùng gói 8 hộp quà với tốc độ như vậy thì mất bao lâu?",
+        "a": ["4 phút", "8 phút", "2 phút", "16 phút"],
+        "correct": 0,
+        "image": "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Những món quà Giáng sinh được gói",
+        "explanation": "Mỗi yêu tinh gói 1 hộp mất 4 phút nên 8 yêu tinh làm song song vẫn mất 4 phút."
+      },
+      {
+        "type": "mcq",
+        "q": "Trong bộ phim Giáng sinh kinh điển 'Ở Nhà Một Mình' (Home Alone, 1990), cả gia đình cậu bé Kevin đã bay sang thành phố nào để nghỉ lễ mà vô tình bỏ quên cậu ở nhà?",
+        "a": ["Paris", "London", "New York", "Rome"],
+        "correct": 0,
+        "image": "https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Tháp Eiffel giữa thành phố Paris",
+        "explanation": "Gia đình McCallister bay sang Paris nghỉ lễ và để quên Kevin ở Chicago."
+      },
+      {
+        "type": "mcq",
+        "q": "Bạn đứng quay mặt về hướng Nam, quay trái 3 lần rồi quay phải 1 lần. Bạn đang hướng nào?",
+        "a": ["Đông", "Bắc", "Nam", "Tây"],
+        "correct": 1,
+        "image": "https://images.pexels.com/photos/1252500/pexels-photo-1252500.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "La bàn chỉ phương hướng",
+        "explanation": "Quay trái 3 lần rồi quay phải 1 lần tương đương quay ngược 180 độ từ Nam sang Bắc."
+      },
+      {
+        "type": "mcq",
+        "q": "Nhạc sĩ nào là tác giả của ca khúc Giáng sinh bất hủ của âm nhạc Việt Nam 'Bài Thánh Ca Buồn' (sáng tác năm 1972)?",
+        "a": ["Nguyễn Vũ", "Lam Phương", "Vũ Thành An", "Ngô Thụy Miên"],
+        "correct": 0,
+        "image": "https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Micro trên sân khấu âm nhạc",
+        "explanation": "Nhạc sĩ Nguyễn Vũ sáng tác ca khúc này vào tháng 10/1972."
+      },
+      {
+        "type": "mcq",
+        "q": "Trong đàn tuần lộc kéo xe cho Ông già Noel vào đêm Giáng sinh, chú tuần lộc nào nổi tiếng với chiếc mũi đỏ phát sáng giúp dẫn đường xuyên qua sương mù?",
+        "a": ["Rudolph", "Dasher", "Blitzen", "Comet"],
+        "correct": 0,
+        "image": "https://images.pexels.com/photos/1170576/pexels-photo-1170576.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Tuần lộc trong khung cảnh mùa đông",
+        "explanation": "Rudolph là chú tuần lộc thứ 9 dẫn đầu đoàn xe nhờ chiếc mũi đỏ phát sáng."
+      },
+      {
+        "type": "text",
+        "q": "Cá nào biết nói?",
+        "a": [],
+        "correct": "Cá voice",
+        "image": "https://images.pexels.com/photos/2255801/pexels-photo-2255801.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Đàn cá bơi dưới nước",
+        "explanation": "Chơi chữ giữa \"cá voi\" và \"voice\" (giọng nói) — Cá voice!"
+      },
+      {
+        "type": "mcq",
+        "q": "Phong tục trang trí cây thông xanh trong nhà vào dịp lễ Giáng sinh bắt nguồn từ quốc gia châu Âu nào vào thế kỷ XVI?",
+        "a": ["Đức", "Anh", "Pháp", "Phần Lan"],
+        "correct": 0,
+        "image": "https://images.pexels.com/photos/1303081/pexels-photo-1303081.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Cây thông Giáng sinh với đồ trang trí",
+        "explanation": "Truyền thống dựng cây thông Noel trong nhà bắt nguồn từ nước Đức thế kỷ XVI."
+      },
+      {
+        "type": "mcq",
+        "q": "Vào mỗi dịp cận lễ Giáng sinh, con phố cổ nào ở Hà Nội luôn tấp nập người dân đến mua sắm cây thông, vòng nguyệt quế và trang phục Ông già Noel?",
+        "a": ["Phố Lãn Ông", "Phố Tạ Hiện", "Phố Hàng Bạc", "Phố Hàng Mã"],
+        "correct": 3,
+        "image": "https://images.pexels.com/photos/208745/pexels-photo-208745.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Phố mua sắm nhộn nhịp trong thành phố",
+        "explanation": "Phố Hàng Mã là tuyến phố bán đồ trang trí Giáng sinh sầm uất nhất Hà Nội."
+      },
+      {
+        "type": "mcq",
+        "q": "Để trang trí góc Giáng sinh, Minh thắp sáng 10 ngọn nến thơm. Một lúc sau gió lùa làm tắt mất 3 ngọn nến, Minh liền đóng kín cửa sổ lại và không thắp thêm ngọn nào nữa. Hỏi đến sáng hôm sau còn lại bao nhiêu ngọn nến?",
+        "a": ["3 ngọn nến", "7 ngọn nến", "10 ngọn nến", "0 ngọn nến"],
+        "correct": 0,
+        "image": "https://images.pexels.com/photos/942872/pexels-photo-942872.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Ánh nến ấm áp trong căn phòng",
+        "explanation": "7 ngọn đang cháy đã cháy hết qua đêm, chỉ còn lại 3 ngọn bị tắt từ đầu."
+      },
+      {
+        "type": "mcq",
+        "q": "Ông già Noel tên thật là gì?",
+        "a": ["Cristiano Ronaldo", "Santa Claus", "Nicolas", "Saint Claus"],
         "correct": 2,
-        "image": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80",
-        "imageAlt": "Đấu trường Colosseum tại Rome",
-        "explanation": "Hoàng đế Titus tổ chức lễ khánh thành Colosseum vào năm 80."
+        "image": "https://images.pexels.com/photos/1565982/pexels-photo-1565982.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Ông già Noel trong trang phục đỏ",
+        "explanation": "Hình tượng Ông già Noel bắt nguồn từ Thánh Nicolas (Saint Nicholas) ở thế kỷ IV."
       },
       {
-        "q": "Đại Hiến chương Magna Carta được vua John của Anh chấp thuận vào năm nào?",
-        "a": ["1066", "1215", "1348", "1492"],
-        "correct": 1,
-        "explanation": "Magna Carta được chấp thuận năm 1215 và đặt ra giới hạn quan trọng đối với quyền lực nhà vua."
-      },
-      {
-        "q": "Điều gì giúp các học giả giải mã chữ tượng hình Ai Cập trên phiến đá Rosetta?",
-        "a": ["Bản khắc có ba hệ chữ, trong đó có tiếng Hy Lạp cổ", "Phiến đá ghi bảng chữ cái Latin đầy đủ", "Các hình khắc có chú giải bằng tiếng Ả Rập", "Phiến đá chứa bản dịch tiếng Anh thời cổ"],
+        "type": "mcq",
+        "q": "Triết học ra đời từ đâu?",
+        "a": ["Từ thực tiễn, do nhu cầu của thực tiễn", "Từ sự suy tư của con người về bản thân mình", "Từ sự sáng tạo của nhà tư tưởng", "Từ sự vận động của ý muốn chủ quan của con người"],
         "correct": 0,
-        "explanation": "Cùng một sắc lệnh được khắc bằng chữ tượng hình, Demotic và tiếng Hy Lạp cổ."
+        "image": "https://images.pexels.com/photos/207891/pexels-photo-207891.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Sách mở trên bàn học",
+        "explanation": "Triết học ra đời từ hoạt động thực tiễn và nhu cầu giải quyết các vấn đề thực tiễn đặt ra."
       },
       {
-        "q": "Thành phố Samarkand nổi bật trong lịch sử Con đường Tơ lụa vì vai trò nào?",
-        "a": ["Cảng biển trung chuyển gia vị", "Trung tâm giao thương và học thuật ở Trung Á", "Thủ đô của Đế chế La Mã", "Mỏ khai thác tơ lụa duy nhất"],
-        "correct": 1,
-        "explanation": "Samarkand là điểm giao thương và giao lưu văn hóa quan trọng ở Trung Á."
-      },
-      {
-        "q": "Phong trào Phục Hưng châu Âu khởi phát mạnh mẽ đầu tiên tại đâu?",
-        "a": ["Các thành bang ở Italy", "Bán đảo Scandinavia", "Đế quốc Ottoman", "Quần đảo Anh"],
+        "type": "mcq",
+        "q": "Theo truyền thống Giáng sinh phương Tây, trẻ em thường treo phụ kiện nào bên cạnh lò sưởi vào đêm 24/12 với hy vọng Ông già Noel sẽ bỏ quà vào đó?",
+        "a": ["Những chiếc tất (vớ) dài", "Mũ len đỏ", "Vòng nguyệt quế", "Găng tay len"],
         "correct": 0,
-        "explanation": "Các trung tâm giàu có như Florence góp phần khởi phát Phục Hưng tại Italy."
+        "image": "https://images.pexels.com/photos/335393/pexels-photo-335393.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Tất trang trí trong dịp lễ hội mùa đông",
+        "explanation": "Trẻ em treo tất bên lò sưởi để Ông già Noel bỏ quà khi xuống từ ống khói."
       },
       {
-        "q": "Chuyến hành hương đến Mecca năm 1324 khiến Mansa Musa nổi tiếng khắp nơi chủ yếu vì điều gì?",
-        "a": ["Ông mang theo đoàn tùy tùng và lượng vàng khổng lồ", "Ông lập tuyến đường biển đầu tiên quanh châu Phi", "Ông ký hiệp ước thống nhất châu Âu", "Ông phát minh ra tiền giấy"],
-        "correct": 0,
-        "explanation": "Sự giàu có và đoàn hành hương xa hoa của vua Mali được ghi chép rộng rãi."
-      }
-    ]
-  },
-  "astronomy": {
-    "title": "Khoa học Thiên văn & Mùa đông Bắc Cực",
-    "icon": "orbit",
-    "questions": [
-      {
-        "q": "Vì sao Bắc bán cầu có ngày đông chí với thời gian ban ngày ngắn nhất?",
-        "a": ["Trái Đất xa Mặt Trời nhất", "Trục Trái Đất nghiêng khiến bán cầu này hướng xa Mặt Trời", "Mặt Trăng che ánh sáng Mặt Trời", "Trái Đất quay chậm hơn vào mùa đông"],
-        "correct": 1,
-        "explanation": "Độ nghiêng trục làm Bắc bán cầu nhận ánh sáng Mặt Trời xiên và trong thời gian ngắn hơn."
+        "type": "mcq",
+        "q": "Theo truyền thuyết thì ông già tuyết được cho là sinh sống ở đâu?",
+        "a": ["Nam Cực", "Mỹ", "Nga", "Bắc Cực"],
+        "correct": 3,
+        "image": "https://images.pexels.com/photos/6816852/pexels-photo-6816852.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Cảnh tuyết phủ lạnh giá ở vùng cực",
+        "explanation": "Theo truyền thuyết, xưởng đồ chơi và ngôi nhà của Ông già Noel nằm ở Bắc Cực."
       },
       {
-        "q": "Nguyên nhân chính tạo ra các mùa trên Trái Đất là gì?",
-        "a": ["Quỹ đạo Trái Đất lúc tròn lúc dẹt", "Khoảng cách Trái Đất–Mặt Trời thay đổi mạnh", "Trục Trái Đất nghiêng khoảng 23,5 độ", "Mặt Trời đổi nhiệt độ theo tháng"],
+        "type": "mcq",
+        "q": "Sự kiện lớn nhất của CLB Phát triển Kĩ năng (SDC) là gì?",
+        "a": ["Đông cho bé", "Thắp lửa giáng sinh", "Giáng sinh Nhân Ái", "Mùa đông không lạnh"],
         "correct": 2,
-        "explanation": "Độ nghiêng trục làm thay đổi góc chiếu và thời lượng ánh sáng trong năm."
+        "image": "https://images.pexels.com/photos/2559941/pexels-photo-2559941.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Mọi người cùng tham gia hoạt động cộng đồng",
+        "explanation": "Giáng Sinh Nhân Ái là sự kiện thiện nguyện lớn thường niên của CLB Phát triển Kĩ năng (SDC)."
       },
       {
-        "q": "Cực quang hình thành khi các hạt mang điện từ Mặt Trời tương tác với điều gì?",
-        "a": ["Khí quyển tầng cao, dưới tác động của từ trường Trái Đất", "Mây nước ở tầng đối lưu", "Bụi phản chiếu từ Mặt Trăng", "Đại dương đóng băng"],
-        "correct": 0,
-        "image": "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80",
-        "imageAlt": "Dải cực quang xanh trên bầu trời đêm",
-        "explanation": "Các hạt kích thích nguyên tử trong khí quyển; khi trở về trạng thái ổn định, chúng phát sáng."
-      },
-      {
-        "q": "Một thích nghi đặc biệt giúp tuần lộc nhìn tốt hơn trong mùa đông Bắc Cực là gì?",
-        "a": ["Đồng tử luôn mở rộng suốt mùa đông", "Lớp phản quang trong mắt đổi từ vàng sang xanh", "Mắt phát ra ánh sáng hồng ngoại", "Thị giác chuyển hoàn toàn sang màu đen trắng"],
-        "correct": 1,
-        "image": "/images/reindeer-arctic.png",
-        "imageAlt": "Tuần lộc thật giữa rừng tuyết Bắc Cực",
-        "explanation": "Tapetum lucidum của tuần lộc đổi sắc theo mùa, giúp tận dụng ánh sáng yếu vùng cực."
-      },
-      {
-        "q": "Vòng Bắc Cực nằm xấp xỉ ở vĩ độ nào?",
-        "a": ["23,5° Bắc", "45° Bắc", "66,5° Bắc", "90° Bắc"],
-        "correct": 2,
-        "explanation": "Vòng Bắc Cực ở khoảng 66°33′ Bắc, nơi có ít nhất một ngày Mặt Trời không lặn mỗi năm."
-      },
-      {
-        "q": "Vì sao âm thanh không truyền được trong chân không ngoài không gian?",
-        "a": ["Âm thanh cần môi trường vật chất để truyền dao động", "Âm thanh bị ánh sáng Mặt Trời hấp thụ", "Không gian quá lạnh để tạo sóng", "Từ trường làm âm thanh đổi hướng"],
-        "correct": 0,
-        "explanation": "Âm thanh là sóng cơ học, cần các hạt vật chất truyền dao động."
-      },
-      {
-        "q": "Nước biển thường đóng băng ở nhiệt độ thấp hơn nước tinh khiết vì sao?",
-        "a": ["Muối làm hạ điểm đóng băng", "Muối tạo thêm nhiệt", "Áp suất đại dương luôn bằng không", "Nước biển không bao giờ đóng băng"],
-        "correct": 0,
-        "explanation": "Muối hòa tan làm hạ điểm đông đặc; nước biển trung bình đóng băng gần −1,8°C."
-      }
-    ]
-  },
-  "classics": {
-    "title": "Điện ảnh & Âm nhạc Kinh điển",
-    "icon": "clapperboard",
-    "questions": [
-      {
-        "q": "Bộ phim nào thường được xem là dấu mốc đưa lời thoại đồng bộ vào dòng phim thương mại đại chúng?",
-        "a": ["Metropolis", "The Jazz Singer", "City Lights", "The Cabinet of Dr. Caligari"],
-        "correct": 1,
-        "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
-        "imageAlt": "Khán phòng rạp chiếu phim",
-        "explanation": "The Jazz Singer (1927) nổi tiếng với các đoạn thoại đồng bộ, dù phim câm vẫn tiếp tục tồn tại."
-      },
-      {
-        "q": "Chủ đề hợp xướng “Ode to Joy” xuất hiện trong bản giao hưởng số 9 của nhà soạn nhạc nào?",
-        "a": ["Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Ludwig van Beethoven", "Franz Schubert"],
-        "correct": 2,
-        "image": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=80",
-        "imageAlt": "Nhạc cụ trong phòng thu âm",
-        "explanation": "Beethoven đưa hợp xướng và chủ đề Ode to Joy vào chương cuối Giao hưởng số 9."
-      },
-      {
-        "q": "Tên gọi Stradivarius gắn liền với các nhạc cụ do gia đình nghệ nhân nào chế tác?",
-        "a": ["Guarneri", "Stradivari", "Amati", "Ruggeri"],
-        "correct": 1,
-        "explanation": "Antonio Stradivari và xưởng của ông ở Cremona chế tác những cây đàn dây nổi tiếng."
-      },
-      {
-        "q": "Trong nhạc phim, “leitmotif” là gì?",
-        "a": ["Một giai điệu ngắn lặp lại gắn với nhân vật hoặc ý tưởng", "Đoạn nhạc luôn được chơi ở cuối phim", "Kỹ thuật thu âm chỉ dùng tiếng trống", "Bản nhạc không có cao độ"],
-        "correct": 0,
-        "explanation": "Leitmotif giúp khán giả nhận ra nhân vật, địa điểm hoặc ý niệm qua một chủ đề âm nhạc."
-      },
-      {
-        "q": "Nhịp điệu ba phách thường gắn với điệu vũ cổ điển nào?",
-        "a": ["Waltz", "March", "Tango 2/4", "Polka 2/4"],
-        "correct": 0,
-        "explanation": "Waltz thường được viết ở nhịp ba, với trọng âm nổi bật ở phách đầu."
-      },
-      {
-        "q": "Trong The Wizard of Oz (1939), màu sắc rực rỡ của xứ Oz tạo tương phản nổi bật với phần đầu phim vốn được quay như thế nào?",
-        "a": ["Đen trắng hoàn toàn", "Tông màu nâu đỏ/sepia", "Phim hoạt hình", "Âm bản màu xanh"],
-        "correct": 1,
-        "explanation": "Phần ở Kansas mang tông sepia; xứ Oz chuyển sang màu Technicolor."
-      }
-    ]
-  },
-  "logic": {
-    "title": "Tư duy Logic & Đố mẹo Đêm hội",
-    "icon": "brain",
-    "questions": [
-      {
-        "q": "Một chiếc đồng hồ gõ 6 tiếng trong 5 giây. Nếu khoảng cách giữa các tiếng gõ không đổi, 12 tiếng mất bao lâu?",
-        "a": ["10 giây", "11 giây", "12 giây", "15 giây"],
-        "correct": 1,
-        "explanation": "Sáu tiếng có năm khoảng; mười hai tiếng có mười một khoảng, mỗi khoảng một giây."
-      },
-      {
-        "q": "Dãy số 2, 3, 5, 9, 17, … tiếp theo là số nào?",
-        "a": ["25", "31", "33", "34"],
-        "correct": 2,
-        "explanation": "Hiệu lần lượt là 1, 2, 4, 8; hiệu kế tiếp là 16 nên số tiếp theo là 33."
-      },
-      {
-        "q": "Trong giỏ có 12 quả châu, tất cả trừ 7 quả đều màu bạc. Có bao nhiêu quả không màu bạc?",
-        "a": ["5", "7", "12", "Không đủ dữ kiện"],
-        "correct": 1,
-        "explanation": "“Tất cả trừ 7” nghĩa là có đúng 7 quả không thuộc nhóm màu bạc."
-      },
-      {
-        "q": "Bạn có ba công tắc ở ngoài phòng kín và một bóng đèn sợi đốt trong phòng. Chỉ được vào phòng một lần; làm sao xác định công tắc đúng?",
-        "a": ["Bật từng công tắc rồi đoán", "Bật công tắc 1 vài phút, tắt nó, bật công tắc 2 rồi kiểm tra sáng và độ ấm bóng", "Bật cả ba công tắc cùng lúc", "Không thể xác định trong mọi trường hợp"],
-        "correct": 1,
-        "explanation": "Bóng sáng là công tắc 2; bóng tắt nhưng còn ấm là công tắc 1; bóng lạnh là công tắc 3."
-      },
-      {
-        "q": "Một ký lông vũ và một ký đồng được đặt trên cân đã hiệu chuẩn. Kết luận nào đúng?",
-        "a": ["Đồng nặng hơn", "Lông vũ nặng hơn", "Hai vật có cùng khối lượng", "Cần biết thể tích mới so sánh được khối lượng"],
-        "correct": 2,
-        "explanation": "Cả hai đều có khối lượng một kilôgam; khác nhau ở thể tích và khối lượng riêng."
-      },
-      {
-        "q": "Ba hộp bị dán nhãn “Táo”, “Cam”, “Táo và cam”; cả ba nhãn đều sai. Nên rút một quả từ hộp nào trước để xác định đúng cả ba nhãn?",
-        "a": ["Hộp dán nhãn “Táo”", "Hộp dán nhãn “Cam”", "Hộp dán nhãn “Táo và cam”", "Rút lần lượt từ cả ba hộp"],
-        "correct": 2,
-        "image": "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1200&q=80",
-        "imageAlt": "Bàn cờ vua trong một ván cờ",
-        "explanation": "Hộp “Táo và cam” chắc chắn không trộn; một lần rút cho biết loại quả của hộp đó và suy ra hai hộp còn lại."
+        "type": "custom_choice",
+        "q": "Giáng sinh này bạn có gấu đi chơi cùng chưa?",
+        "a": ["Có rồi", "Chưa có"],
+        "correct": null,
+        "choicePoints": [0, 1],
+        "choiceExplanations": ["Vì có bồ rồi thì chúc mừng nhé!", "An ủi bằng 1 điểm và chúc có người đi chơi noel cùng nhé!"],
+        "image": "https://images.pexels.com/photos/2422915/pexels-photo-2422915.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "imageAlt": "Cặp đôi cùng đi dạo trong không khí lễ hội",
+        "explanation": "Chọn một đáp án để nhận lời chúc Giáng sinh dành riêng cho bạn."
       }
     ]
   }

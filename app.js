@@ -22,22 +22,44 @@ socket.on('question:show',q=>{if(!roomCode)return;currentQuestion=q;renderQuesti
 function renderQuestion(q){
   clearInterval(timerHandle);clearInterval(revealTimerHandle);selectedChoice=Number.isInteger(q.submittedChoice)?q.submittedChoice:null;answerResult=null;
   $('#questionPanel').classList.remove('hidden');$('#waitingPanel').classList.add('hidden');$('#resultPanel').classList.add('hidden');
-  const options=q.answers.map((answer,i)=>`<button class="live-answer ${selectedChoice===i?'chosen-answer':''}" data-choice="${i}" aria-pressed="${selectedChoice===i}"><span>${String.fromCharCode(65+i)}</span>${escapeHtml(answer)}</button>`).join('');
+  if(q.type==='text')selectedChoice=typeof q.submittedChoice==='string'?q.submittedChoice:null;
+  const options=q.type==='text'
+    ?`<form id="textAnswerForm" class="text-answer-form"><input id="textAnswerInput" type="text" maxlength="300" placeholder="Nhập câu trả lời của bạn..." autocomplete="off" value="${escapeHtml(typeof q.submittedChoice==='string'?q.submittedChoice:'')}" ${q.answered?'disabled':''}/><button class="live-button primary-button" type="submit" ${q.answered?'disabled':''}>Gửi đáp án</button></form>`
+    :q.answers.map((answer,i)=>`<button class="live-answer ${selectedChoice===i?'chosen-answer':''}" data-choice="${i}" aria-pressed="${selectedChoice===i}"><span>${String.fromCharCode(65+i)}</span>${escapeHtml(answer)}</button>`).join('');
   const image=q.image?`<img class="question-image" src="${escapeHtml(q.image)}" alt="${escapeHtml(q.imageAlt||q.text)}" loading="eager" onerror="this.hidden=true">`:'';
-  $('#questionPanel').innerHTML=`<div class="question-meta"><span>CÂU ${q.index+1} / ${q.total}</span><span id="timerBadge" class="timer-badge">${q.timeLimit||15} giây</span></div><div class="question-progress"><i style="width:${q.index/q.total*100}%"></i></div><p class="eyebrow">${escapeHtml(q.title)}</p><h2 class="live-question">${escapeHtml(q.text)}</h2>${image}<div class="live-answers">${options}</div><div class="question-bottom"><span id="answerFeedback">${q.answered?'Bạn đã trả lời câu này.':'Chọn đáp án của bạn'}</span><b>Đáp án hiện sau ${q.timeLimit||15} giây</b><div class="reveal-countdown hidden" id="revealCountdown" aria-live="polite"><span id="revealCountdownLabel"></span><div class="reveal-countdown-track"><i id="revealCountdownBar"></i></div></div></div>`;
+  $('#questionPanel').innerHTML=`<div class="question-meta"><span>CÂU ${q.index+1} / ${q.total}</span><span id="timerBadge" class="timer-badge">${q.timeLimit||10} giây</span></div><div class="timer-progress-track"><i id="timerProgressBar"></i></div><div class="question-progress"><i style="width:${q.index/q.total*100}%"></i></div><p class="eyebrow">${escapeHtml(q.title)}</p><h2 class="live-question">${escapeHtml(q.text)}</h2>${image}<div class="live-answers">${options}</div><div class="question-bottom"><span id="answerFeedback">${q.answered?'Đã ghi nhận đáp án — chờ xem giải thích...':'Chọn đáp án của bạn'}</span><div class="reveal-countdown hidden" id="revealCountdown" aria-live="polite"><span id="revealCountdownLabel"></span><div class="reveal-countdown-track"><i id="revealCountdownBar"></i></div></div></div>`;
   if(q.answered)disableChoices();
   $$('[data-choice]').forEach(button=>button.addEventListener('click',()=>{
-    if(q.answered)return;
-    const chosen=Number(button.dataset.choice);selectedChoice=chosen;window.QuizEffects?.animateAnswerSelect(button);disableChoices();
+    if(q.answered||selectedChoice!==null)return;
+    const chosen=Number(button.dataset.choice);selectedChoice=chosen;q.answered=true;window.QuizEffects?.animateAnswerSelect(button);disableChoices();
     $$('[data-choice]').forEach(option=>{
       const isChosen=Number(option.dataset.choice)===chosen;
       option.classList.toggle('chosen-answer',isChosen);
       option.setAttribute('aria-pressed',String(isChosen));
     });
-    socket.emit('answer:submit',{choice:chosen},result=>{if(currentQuestion!==q)return;const feedback=$('#answerFeedback');if(!feedback)return;if(!result?.ok){feedback.textContent=result?.error||'Không gửi được câu trả lời.';return}q.answered=true;answerResult=result;feedback.textContent='Đã ghi nhận. Đáp án sẽ hiện khi hết giờ.'});
+    submitAnswer(q,chosen);
   }));
+  const textForm=$('#textAnswerForm');
+  if(textForm){
+    textForm.addEventListener('submit',event=>{event.preventDefault();const input=$('#textAnswerInput'),answer=input.value.trim();if(!answer||q.answered)return;selectedChoice=answer;q.answered=true;disableChoices();submitAnswer(q,answer)});
+    if(!q.answered){
+      const input=$('#textAnswerInput'),form=textForm;
+      input.focus({preventScroll:true});
+      setTimeout(()=>form.scrollIntoView({behavior:'smooth',block:'center'}),200);
+      window.visualViewport?.addEventListener('resize',()=>{if(document.activeElement===input)form.scrollIntoView({behavior:'smooth',block:'center'})},{once:true});
+    }
+  }
   updateClock(q);
   window.QuizEffects?.animateQuestionEnter();
+}
+function submitAnswer(question,choice){
+  const feedback=$('#answerFeedback');
+  if(feedback)feedback.textContent='Đã ghi nhận đáp án — chờ xem giải thích...';
+  socket.emit('answer:submit',{choice},result=>{
+    if(currentQuestion!==question)return;
+    if(!result?.ok){if(feedback)feedback.textContent=result?.error||'Không gửi được câu trả lời.';return}
+    question.answered=true;
+  });
 }
 socket.on('answer:result',result=>{
   if(!currentQuestion)return;
@@ -45,19 +67,30 @@ socket.on('answer:result',result=>{
 });
 socket.on('question:reveal',data=>{
   if(!currentQuestion||data.index!==currentQuestion.index)return;
-  $$('[data-choice]').forEach((button,i)=>{if(i===data.correctIndex)button.classList.add('right-answer');if(i===selectedChoice&&i!==data.correctIndex)button.classList.add('wrong-answer')});
-  const isCorrect=selectedChoice===null?null:(answerResult?.correct??selectedChoice===data.correctIndex);
+  clearInterval(timerHandle);
+  const timerBadge=$('#timerBadge');if(timerBadge){timerBadge.textContent='Giải thích';timerBadge.classList.remove('timer-low')}
+  if(data.type==='mcq')$$('[data-choice]').forEach((button,i)=>{if(i===data.correctIndex)button.classList.add('right-answer');if(i===selectedChoice&&i!==data.correctIndex)button.classList.add('wrong-answer')});
+  const isCorrect=data.type==='custom_choice'?null:selectedChoice===null?null:(answerResult?.correct??selectedChoice===data.correctIndex);
   window.QuizEffects?.animateQuestionReveal({isCorrect});
   disableChoices();const feedback=$('#answerFeedback');if(!feedback)return;
-  if(answerResult)feedback.textContent=answerResult.correct?`Chính xác! +${answerResult.points} điểm`:'Chưa chính xác.';
-  else if(selectedChoice!==null)feedback.textContent=selectedChoice===data.correctIndex?'Chính xác!':'Chưa chính xác.';
-  else feedback.textContent='Hết giờ! Bạn chưa chọn đáp án.';
-  if(data.explanation)feedback.textContent+=` ${data.explanation}`;
+  if(data.type==='custom_choice'){
+    if(selectedChoice===null)feedback.textContent='Hết giờ! Bạn chưa chọn đáp án.';
+    else feedback.textContent=`${answerResult?.explanation||''} +${answerResult?.points??(selectedChoice===1?1:0)} điểm`;
+  }else if(data.type==='text'){
+    const entered=typeof selectedChoice==='string'?`Bạn đã nhập: ${selectedChoice}. `:'';
+    const points=answerResult?.points?` Chính xác! +${answerResult.points} điểm.`:selectedChoice===null?' Hết giờ! Bạn chưa gửi đáp án.':'';
+    feedback.textContent=`${entered}Đáp án chuẩn: ${data.correctAnswer}.${points}${data.explanation?` ${data.explanation}`:''}`;
+  }else{
+    if(answerResult)feedback.textContent=answerResult.correct?`Chính xác! +${answerResult.points} điểm`:'Chưa chính xác.';
+    else if(selectedChoice!==null)feedback.textContent=selectedChoice===data.correctIndex?'Chính xác!':'Chưa chính xác.';
+    else feedback.textContent='Hết giờ! Bạn chưa chọn đáp án.';
+    if(data.explanation)feedback.textContent+=` ${data.explanation}`;
+  }
   startRevealCountdown(data.nextAt,data.revealDuration);
 });
-function startRevealCountdown(nextAt,duration=2000){const panel=$('#revealCountdown'),bar=$('#revealCountdownBar'),label=$('#revealCountdownLabel');if(!panel||!bar||!label)return;clearInterval(revealTimerHandle);const deadline=Number(nextAt)||Date.now()+duration;panel.classList.remove('hidden');const tick=()=>{const remaining=Math.max(0,deadline-(Date.now()+serverOffset));bar.style.width=`${Math.min(100,Math.max(0,100-remaining/duration*100))}%`;label.textContent=`Tự chuyển câu sau ${Math.ceil(remaining/1000)} giây`;if(remaining===0)clearInterval(revealTimerHandle)};tick();revealTimerHandle=setInterval(tick,50)}
-function updateClock(q){const badge=$('#timerBadge');if(!badge)return;lastTickSecond=null;const tick=()=>{const seconds=Math.max(0,Math.ceil((q.endsAt-(Date.now()+serverOffset))/1000));badge.textContent=`${seconds} giây`;if(seconds<=5){badge.classList.add('timer-low');if(seconds!==lastTickSecond){window.QuizEffects?.sound.tick(seconds);lastTickSecond=seconds}}if(seconds<=0)clearInterval(timerHandle)};tick();timerHandle=setInterval(tick,150)}
-function disableChoices(){$$('[data-choice]').forEach(b=>b.disabled=true)}
+function startRevealCountdown(nextAt,duration=3000){const panel=$('#revealCountdown'),bar=$('#revealCountdownBar'),label=$('#revealCountdownLabel');if(!panel||!bar||!label)return;clearInterval(revealTimerHandle);const deadline=Number(nextAt)||Date.now()+duration;panel.classList.remove('hidden');const tick=()=>{const remaining=Math.max(0,deadline-(Date.now()+serverOffset));bar.style.width=`${Math.min(100,Math.max(0,100-remaining/duration*100))}%`;label.textContent=`Tự chuyển câu sau ${Math.ceil(remaining/1000)} giây`;if(remaining===0)clearInterval(revealTimerHandle)};tick();revealTimerHandle=setInterval(tick,50)}
+function updateClock(q){const badge=$('#timerBadge'),bar=$('#timerProgressBar');if(!badge)return;lastTickSecond=null;const tick=()=>{const remaining=Math.max(0,q.endsAt-(Date.now()+serverOffset)),seconds=Math.ceil(remaining/1000);badge.textContent=`${seconds} giây`;if(bar){bar.style.width=`${Math.min(100,remaining/(q.timeLimit*1000)*100)}%`;bar.classList.toggle('timer-low',seconds<=3)}if(seconds<=3){badge.classList.add('timer-low');if(seconds!==lastTickSecond){window.QuizEffects?.sound.tick(seconds);lastTickSecond=seconds}}if(seconds<=0)clearInterval(timerHandle)};tick();timerHandle=setInterval(tick,150)}
+function disableChoices(){$$('[data-choice]').forEach(b=>b.disabled=true);const input=$('#textAnswerInput'),submit=$('#textAnswerForm button[type="submit"]');if(input)input.disabled=true;if(submit)submit.disabled=true}
 socket.on('game:finished',data=>{clearInterval(timerHandle);clearInterval(revealTimerHandle);document.body.classList.remove('room-playing');$('#roomScreen').classList.remove('is-playing');currentQuestion=null;$('#waitingPanel').classList.add('hidden');$('#questionPanel').classList.add('hidden');$('#resultPanel').classList.remove('hidden');const mine=data.rankings.find(p=>p.id===socket.id);$('#resultPanel').innerHTML=`<div class="finish-card"><div class="finish-icon"><i data-lucide="trophy"></i></div><p class="eyebrow">${escapeHtml(data.title)}</p><h2>${mine?`Bạn xếp hạng #${mine.rank}!`:'Quiz đã kết thúc!'}</h2><p>Bạn đạt ${mine?mine.score:0} điểm và trả lời đúng ${mine?mine.correct:0} câu. Bảng xếp hạng cuối cùng ở bên cạnh.</p><button class="live-button primary-button" id="backFromResults">Về trang chủ <i data-lucide="arrow-right"></i></button></div>`;window.QuizEffects?.animateFinishPodium();$('#backFromResults').onclick=()=>{roomCode='';setScreen('home');history.replaceState({},'',location.pathname)}});
 socket.on('room:closed',()=>{clearInterval(timerHandle);clearInterval(revealTimerHandle);document.body.classList.remove('room-playing');$('#roomScreen').classList.remove('is-playing');roomCode='';currentQuestion=null;setScreen('home');showToast('Host đã đóng phòng chơi.')});
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}

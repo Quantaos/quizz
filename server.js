@@ -27,16 +27,59 @@ const io = new Server(server, { cors: { origin: true }, maxHttpBufferSize: 1e5 }
 const rooms = new Map();
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const cleanName = value => String(value || '').trim().replace(/[<>]/g, '').slice(0, 22);
-const QUESTION_DURATION = 15000;
-const REVEAL_DURATION = 2000;
+const QUESTION_DURATION = 10000;
+const REVEAL_DURATION = 3000;
+const TEXT_EXPLANATIONS = {
+  hasPartner: 'Vì có bồ rồi thì chúc mừng nhé!',
+  noPartner: 'An ủi bằng 1 điểm và chúc có người đi chơi noel cùng nhé!'
+};
+function normalizeTextAnswer(value) {
+  return String(value || '').trim().toLocaleLowerCase('vi')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
+    .replace(/\s+/g, '');
+}
+function isCorrectAnswer(question, choice) {
+  if (question.type === 'text') return normalizeTextAnswer(choice) === normalizeTextAnswer(question.correct);
+  return choice === question.correct;
+}
+function resultFor(question, submission) {
+  if (question.type === 'custom_choice') {
+    const choice = submission.choice;
+    return {
+      correct: null,
+      choice,
+      points: question.choicePoints?.[choice] ?? (choice === 1 ? 1 : 0),
+      explanation: question.choiceExplanations?.[choice] || (choice === 0 ? TEXT_EXPLANATIONS.hasPartner : TEXT_EXPLANATIONS.noPartner)
+    };
+  }
+  const correct = isCorrectAnswer(question, submission.choice);
+  const points = correct ? 100 + Math.max(0, Math.floor((QUESTION_DURATION - submission.elapsed) / 1000) * 2) : 0;
+  return { correct, choice: submission.choice, points };
+}
 const publicQuestion = (room, socketId) => {
   const q = room.questions[room.index];
   if (!q) return null;
-  return { title: room.title, icon: room.icon, index: room.index, total: room.questions.length, text: q.q, answers: q.a, image: q.image || '', imageAlt: q.imageAlt || q.q, timeLimit: QUESTION_DURATION / 1000, endsAt: room.endsAt, answered: room.answered.has(socketId), submittedChoice: room.submissions.get(socketId)?.choice };
+  return { title: room.title, icon: room.icon, index: room.index, total: room.questions.length, type: q.type || 'mcq', text: q.q, answers: q.a, image: q.image || '', imageAlt: q.imageAlt || q.q, timeLimit: QUESTION_DURATION / 1000, endsAt: room.endsAt, answered: room.answered.has(socketId), submittedChoice: room.submissions.get(socketId)?.choice };
 };
 function rankings(room) {
   return [...room.players.values()].sort((a,b) => b.score-a.score || b.correct-a.correct || a.joinOrder-b.joinOrder)
     .map((p,i) => ({ id:p.id, name:p.name, score:p.score, correct:p.correct, answered:room.answered.has(p.id), online:p.online, rank:i+1 }));
+}
+function revealPayload(room) {
+  const q = room.questions[room.index];
+  const choiceCounts = q.type === 'custom_choice'
+    ? [0, 0].map((_, index) => [...room.submissions.values()].filter(submission => submission.choice === index).length)
+    : undefined;
+  return {
+    index:room.index,
+    type:q.type || 'mcq',
+    correctIndex:q.type === 'mcq' ? q.correct : undefined,
+    correctAnswer:q.type === 'text' ? q.correct : undefined,
+    explanation:q.explanation || q.note || '',
+    choiceCounts,
+    revealDuration:REVEAL_DURATION,
+    nextAt:room.revealNextAt
+  };
 }
 function broadcastRoom(room) {
   const players = rankings(room);
@@ -51,16 +94,18 @@ function stopTimers(room) {
 function revealAnswer(room) {
   if (room.state !== 'playing' || room.revealed) return;
   clearTimeout(room.timer);
+  clearTimeout(room.revealTimer);
   room.timer = null;
+  room.revealTimer = null;
   room.revealed = true;
   const q = room.questions[room.index];
   for (const [playerId, submission] of room.submissions) {
     const player = room.players.get(playerId);
     if (!player) continue;
-    const correct = submission.choice === q.correct;
-    const points = correct ? 100 + Math.max(0, Math.floor((QUESTION_DURATION - submission.elapsed) / 1000) * 2) : 0;
-    if (correct) { player.score += points; player.correct++; }
-    io.to(playerId).emit('answer:result', { correct, choice:submission.choice, points });
+    const result = resultFor(q, submission);
+    player.score += result.points;
+    if (result.correct) player.correct++;
+    io.to(playerId).emit('answer:result', result);
   }
   broadcastRoom(room);
   const nextAt = Date.now() + REVEAL_DURATION;
@@ -69,7 +114,7 @@ function revealAnswer(room) {
     room.revealTimer = null;
     advance(room);
   }, REVEAL_DURATION);
-  io.to(room.code).emit('question:reveal', { index:room.index, correctIndex:q.correct, explanation:q.explanation || q.note || '', revealDuration:REVEAL_DURATION, nextAt });
+  io.to(room.code).emit('question:reveal', revealPayload(room));
 }
 function advance(room) {
   if (room.state !== 'playing') return;
@@ -102,8 +147,24 @@ io.on('connection', socket => {
       for (const [id, set] of Object.entries(incoming)) {
         if (!/^[a-z0-9_-]{1,30}$/.test(id) || !set || typeof set.title !== 'string' || !Array.isArray(set.questions) || set.questions.length < 1 || set.questions.length > 100) throw new Error('Mỗi bộ câu hỏi cần có ít nhất một câu.');
         const questions = set.questions.map(q => {
-          if (!q || typeof q.q !== 'string' || !q.q.trim() || q.q.length > 500 || !Array.isArray(q.a) || q.a.length !== 4 || q.a.some(a => typeof a !== 'string' || !a.trim() || a.length > 300) || !Number.isInteger(q.correct) || q.correct < 0 || q.correct > 3) throw new Error('Mỗi câu cần nội dung, đủ 4 đáp án và đáp án đúng.');
-          return { q:q.q.trim(), a:q.a.map(a=>a.trim()), correct:q.correct, image:typeof q.image === 'string' ? q.image.trim().slice(0,500) : '', imageAlt:typeof q.imageAlt === 'string' ? q.imageAlt.trim().slice(0,200) : '', explanation:typeof q.explanation === 'string' ? q.explanation.trim().slice(0,500) : typeof q.note === 'string' ? q.note.trim().slice(0,500) : '' };
+          if (!q || typeof q.q !== 'string' || !q.q.trim() || q.q.length > 500 || !Array.isArray(q.a)) throw new Error('Câu hỏi hoặc đáp án không đúng định dạng.');
+          const type = q?.type || 'mcq';
+          const validAnswers = Array.isArray(q?.a) && q.a.every(answer => typeof answer === 'string' && answer.trim() && answer.length <= 300);
+          const validMcq = type === 'mcq' && q.a?.length === 4 && Number.isInteger(q.correct) && q.correct >= 0 && q.correct < 4;
+          const validText = type === 'text' && q.a?.length === 0 && typeof q.correct === 'string' && q.correct.trim();
+          const validCustom = type === 'custom_choice' && q.a?.length === 2;
+          if (!validAnswers || !(validMcq || validText || validCustom)) throw new Error('Câu hỏi hoặc đáp án không đúng định dạng.');
+          return {
+            type,
+            q:q.q.trim(),
+            a:q.a.map(a=>a.trim()),
+            correct:q.correct,
+            choicePoints:type === 'custom_choice' && Array.isArray(q.choicePoints) ? q.choicePoints.slice(0,2) : undefined,
+            choiceExplanations:type === 'custom_choice' && Array.isArray(q.choiceExplanations) ? q.choiceExplanations.slice(0,2).map(text=>String(text).slice(0,500)) : undefined,
+            image:typeof q.image === 'string' ? q.image.trim().slice(0,500) : '',
+            imageAlt:typeof q.imageAlt === 'string' ? q.imageAlt.trim().slice(0,200) : '',
+            explanation:typeof q.explanation === 'string' ? q.explanation.trim().slice(0,500) : typeof q.note === 'string' ? q.note.trim().slice(0,500) : ''
+          };
         });
         updated[id] = { title:set.title.trim().slice(0,80), icon:String(set.icon||'✦').slice(0,8), questions };
       }
@@ -117,8 +178,7 @@ io.on('connection', socket => {
     } catch (error) { ack({ error:error.message || 'Không thể lưu bộ câu hỏi.' }); }
   });
   socket.on('room:create', ({ name, quizId } = {}, ack = () => {}) => {
-    name = cleanName(name);
-    if (!name) return ack({ error:'Nhập tên của bạn trước khi tạo phòng.' });
+    name = cleanName(name) || 'Host';
     const selected = quizId === 'all' ? Object.values(bank) : [bank[bank[quizId] ? quizId : Object.keys(bank)[0]]];
     const questions = selected.flatMap(set => set.questions.map(q => ({ ...q })));
     let code;
@@ -165,11 +225,9 @@ io.on('connection', socket => {
       if (room.revealed) {
         const submission = room.submissions.get(socket.id);
         if (submission) {
-          const q = room.questions[room.index], correct = submission.choice === q.correct;
-          const points = correct ? 100 + Math.max(0, Math.floor((QUESTION_DURATION - submission.elapsed) / 1000) * 2) : 0;
-          socket.emit('answer:result', { correct, choice:submission.choice, points });
+          socket.emit('answer:result', resultFor(room.questions[room.index], submission));
         }
-        socket.emit('question:reveal', { index:room.index, correctIndex:room.questions[room.index].correct, explanation:room.questions[room.index].explanation || room.questions[room.index].note || '', revealDuration:REVEAL_DURATION, nextAt:room.revealNextAt });
+        socket.emit('question:reveal', revealPayload(room));
       }
     } else if (room.state === 'finished') {
       socket.emit('game:finished', { rankings:rankings(room), title:room.title });
@@ -193,13 +251,16 @@ io.on('connection', socket => {
     const room=rooms.get(socket.data.roomCode), player=room?.players.get(socket.id);
     if (!room || !player || room.state!=='playing') return ack({error:'Lượt chơi hiện không nhận câu trả lời.'});
     const q = room.questions[room.index];
-    if (!Number.isInteger(choice) || choice<0 || choice>=q.a.length) return ack({error:'Đáp án không hợp lệ.'});
+    if (q.type === 'text') {
+      if (typeof choice !== 'string' || !choice.trim() || choice.length > 300) return ack({error:'Hãy nhập câu trả lời hợp lệ.'});
+    } else if (!Number.isInteger(choice) || choice<0 || choice>=q.a.length) return ack({error:'Đáp án không hợp lệ.'});
     if (room.revealed || Date.now() >= room.endsAt) return ack({error:'Đã hết thời gian trả lời câu này.'});
     if (room.answered.has(socket.id)) return ack({error:'Bạn đã gửi đáp án cho câu này rồi.'});
     room.answered.add(socket.id);
     room.submissions.set(socket.id, { choice, elapsed:Date.now()-room.questionStartedAt });
     ack({ok:true});
     broadcastRoom(room);
+    if (room.answered.size >= room.players.size) revealAnswer(room);
   });
   socket.on('room:close', (ack = () => {}) => {
     const code=socket.data.roomCode, room=rooms.get(code);
